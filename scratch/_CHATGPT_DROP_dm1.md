@@ -1,4 +1,4 @@
-# Q1970 (dm1): N=12 split-cubic descent notes
+# Q1974 (dm1): N=12 split-cubic sign and squareclass descent
 
 Curve:
 
@@ -6,173 +6,318 @@ Curve:
 
 Known affine rational points:
 
-    (-2,0), (1,0), (2,0), (0,+/-2), (4,+/-6),
+    (-2,0), (1,0), (2,0), (0,+/-2), (4,+/-6).
 
-plus the point at infinity.  This is compatible with the stated LMFDB data:
-24.a1, rank 0, MW = Z/4 x Z/2, so 8 rational points total and 7 affine.
-
-## Normalization
-
-Use the usual denominator normalization
+With
 
     u = X / Z^2,
     w = Y / Z^3,
-    gcd(X,Z) = 1.
+    gcd(X,Z) = 1,
 
-Then
+we get
 
     Y^2 = (X - Z^2)(X - 2Z^2)(X + 2Z^2).
 
-Write
+Set
 
     F1  = X - Z^2,
     F2  = X - 2Z^2,
     Fm2 = X + 2Z^2.
 
-Important correction: the three factors are not literally pairwise coprime in
-all primitive cases.  Rather,
+## 0. Important correction: the factors are not pairwise coprime
+
+The statement "the three factors are pairwise coprime because their differences
+are Z^2, 3Z^2, 4Z^2" is not correct.  The primitive condition kills primes
+coming from Z, but it does not kill primes already dividing the root differences.
+
+The correct gcd bounds are
 
     gcd(F1,F2)  = 1,
     gcd(F1,Fm2) | 3,
     gcd(F2,Fm2) | 4.
 
-So the only possible shared primes are the primes dividing root differences,
-namely 2 and 3.
+Indeed:
 
-## Full split squareclass system
+    F1 - F2   = Z^2,
+    Fm2 - F1  = 3Z^2,
+    Fm2 - F2  = 4Z^2.
 
-Away from the zero-factor cases u = 1, 2, -2, the split-cubic factorization gives
-squareclasses
+For the first difference, any common prime divides Z and then also X, contrary
+to gcd(X,Z)=1.  For the second and third differences, the primes 3 and 2 can
+remain.
+
+This is not a cosmetic issue.  The known rational point u=0 gives
+
+    (F1,F2,Fm2) = (-1,-2,2),
+
+and the known rational point u=4 gives
+
+    (F1,F2,Fm2) = (3,2,6).
+
+So the factors are not each just +/- a square.  A sign-only split would miss
+actual rational points.
+
+## 1. If one tracks only signs, how many sign assignments are there?
+
+If we temporarily ignore the 2 and 3 squareclasses, and write
+
+    F1  = e1 a^2,
+    F2  = e2 b^2,
+    Fm2 = e3 c^2,
+
+with ei in {+1,-1}, then the product being a square forces
+
+    e1 e2 e3 = +1.
+
+So there are four algebraic sign assignments:
+
+    (+++), (+--), (-+-), (--+).
+
+However, since Z != 0 in the affine denominator normalization,
+
+    F2 < F1 < Fm2.
+
+This real ordering immediately rules out (+--) and (-+-).  Thus only two
+nonzero sign patterns are compatible with the order:
+
+    (+++)   and   (--+).
+
+The zero-factor cases must be split off separately:
+
+    F1 = 0   gives u = 1,
+    F2 = 0   gives u = 2,
+    Fm2 = 0  gives u = -2.
+
+## 2. The sign-only Pell-like equations
+
+For a sign triple (e1,e2,e3), the simultaneous equations are
+
+    e1 a^2 - e2 b^2 = Z^2,
+    e3 c^2 - e1 a^2 = 3 Z^2,
+    e3 c^2 - e2 b^2 = 4 Z^2.
+
+Explicitly:
+
+### (+++)
+
+    a^2 - b^2 = Z^2,
+    c^2 - a^2 = 3 Z^2,
+    c^2 - b^2 = 4 Z^2.
+
+This contains the root u=2 in the degenerate subcase b=0:
+
+    (a,b,c,Z) = (+/-1, 0, +/-2, +/-1).
+
+### (+--)
+
+    a^2 + b^2 = Z^2,
+    -c^2 - a^2 = 3 Z^2,
+    -c^2 + b^2 = 4 Z^2.
+
+The second equation is impossible over the integers for Z != 0.
+
+### (-+-)
+
+    -a^2 - b^2 = Z^2,
+    -c^2 + a^2 = 3 Z^2,
+    -c^2 - b^2 = 4 Z^2.
+
+The first equation is impossible over the integers for Z != 0.
+
+### (--+)
+
+    b^2 - a^2 = Z^2,
+    c^2 + a^2 = 3 Z^2,
+    c^2 + b^2 = 4 Z^2.
+
+This is the only other real sign pattern.  But the sign-only system is not the
+right descent object for the N=12 curve, because it ignores the unavoidable 2
+and 3 squareclasses.
+
+## 3. Correct squareclass split
+
+After removing the zero factors, the correct finite descent has
 
     F1  = d1 r^2,
     F2  = d2 s^2,
     Fm2 = d3 t^2,
 
-with
+where
 
     d1 in {+/-1, +/-3},
     d2 in {+/-1, +/-2},
-    d3 = d1*d2 in Q*/Q*^2, so d3 in {+/-1, +/-2, +/-3, +/-6}.
+    d3 = d1*d2 in Q*/Q*^2.
 
-The corresponding full 2-covering is an intersection of quadrics:
+The real ordering F2 < F1 < Fm2 leaves the cases where d1 and d2 have the same
+sign.  Thus there are eight actual squareclass cases:
+
+    (d1,d2,d3) =
+      ( 1,  1, 1),
+      ( 1,  2, 2),
+      ( 3,  1, 3),
+      ( 3,  2, 6),
+      (-1, -1, 1),
+      (-1, -2, 2),
+      (-3, -1, 3),
+      (-3, -2, 6).
+
+For every case the equations are
 
     d1 r^2 - d2 s^2 = Z^2,
     d3 t^2 - d1 r^2 = 3 Z^2,
-
-or equivalently
-
     d3 t^2 - d2 s^2 = 4 Z^2.
 
-This is the natural shape when all three roots are rational.  It is closer to a
-full rational-2-torsion descent than to the N=10 single-quartic obstruction.
+The third equation follows from the first two, but it is often convenient to
+include it in a native_decide search.
 
-## Binary quartics from grouping one factor against the other two
+Equivalently, X is recovered by
 
-There are three natural binary-quartic projections.
+    X = Z^2 + d1 r^2 = 2Z^2 + d2 s^2 = -2Z^2 + d3 t^2.
 
-### 1. Isolate F1 = X - Z^2
+## 4. Explicit equations in the eight squareclass cases
 
-Set
+### Case A: (d1,d2,d3) = (1,1,1)
 
-    X - Z^2 = d r^2,
-    (X - 2Z^2)(X + 2Z^2) = d y^2,
+    r^2 - s^2 = Z^2,
+    t^2 - r^2 = 3 Z^2,
+    t^2 - s^2 = 4 Z^2.
 
-with d in {+/-1, +/-3}.  Since X = Z^2 + d r^2, the quartic is
+Contains the root u=2, with s=0.
 
-    Q1(d):  d y^2 = d^2 r^4 + 2 d r^2 Z^2 - 3 Z^4,
-            d in {+/-1, +/-3}.
+### Case B: (d1,d2,d3) = (1,2,2)
 
-This is the quartic family from the two-factor split
+    r^2 - 2s^2 = Z^2,
+    2t^2 - r^2 = 3 Z^2,
+    2t^2 - 2s^2 = 4 Z^2.
 
-    (X - Z^2)(X^2 - 4Z^4).
+No primitive solution modulo 8.
 
-All four d-branches are already soluble from known points:
+### Case C: (d1,d2,d3) = (3,1,3)
 
-    d = -3  gives u = -2,
-    d = -1  gives u = 0,
-    d =  1  gives u = 2,
-    d =  3  gives u = 4.
+    3r^2 - s^2 = Z^2,
+    3t^2 - 3r^2 = 3 Z^2,
+    3t^2 - s^2 = 4 Z^2.
 
-The remaining root u = 1 is the zero-factor case F1 = 0.
+No primitive solution modulo 3.  Modulo 3, the first equation gives
 
-### 2. Isolate F2 = X - 2Z^2
+    -s^2 = Z^2,
 
-Set
+so s and Z are both divisible by 3.  Then X = Z^2 + 3r^2 is also divisible by 3,
+contradicting gcd(X,Z)=1.
 
-    X - 2Z^2 = d r^2,
-    (X - Z^2)(X + 2Z^2) = d y^2,
+### Case D: (d1,d2,d3) = (3,2,6)
 
-with d in {+/-1, +/-2}.  Since X = 2Z^2 + d r^2, the quartic is
+    3r^2 - 2s^2 = Z^2,
+    6t^2 - 3r^2 = 3 Z^2,
+    6t^2 - 2s^2 = 4 Z^2.
 
-    Q2(d):  d y^2 = d^2 r^4 + 5 d r^2 Z^2 + 4 Z^4,
-            d in {+/-1, +/-2}.
+Contains the known point u=4, with
 
-Again this is not an all-empty family.  For instance d = -2 contains u = 0,
-and d = 2 contains u = 4.  The zero-factor case F2 = 0 is u = 2.
+    (r,s,t,Z) = (+/-1,+/-1,+/-1,+/-1).
 
-### 3. Isolate Fm2 = X + 2Z^2
+### Case E: (d1,d2,d3) = (-1,-1,1)
 
-Set
+    -r^2 + s^2 = Z^2,
+    t^2 + r^2 = 3 Z^2,
+    t^2 + s^2 = 4 Z^2.
 
-    X + 2Z^2 = d r^2,
-    (X - Z^2)(X - 2Z^2) = d y^2,
+No primitive solution modulo 4.
 
-with d in {+/-1, +/-2, +/-3, +/-6}.  Since X = -2Z^2 + d r^2, the quartic is
+### Case F: (d1,d2,d3) = (-1,-2,2)
 
-    Qm2(d): d y^2 = d^2 r^4 - 7 d r^2 Z^2 + 12 Z^4,
-            d in {+/-1, +/-2, +/-3, +/-6}.
+    -r^2 + 2s^2 = Z^2,
+    2t^2 + r^2 = 3 Z^2,
+    2t^2 + 2s^2 = 4 Z^2.
 
-The positive branches d = 1,2,3,6 already occur from the known points
-u = 2,0,1,4 respectively.  The zero-factor case Fm2 = 0 is u = -2.
+Contains the known point u=0, with
 
-## Can the proof enumerate points by proving the quartics have no non-trivial solutions?
+    (r,s,t,Z) = (+/-1,+/-1,+/-1,+/-1).
 
-Not in the same way as the N=10 obstruction.
+### Case G: (d1,d2,d3) = (-3,-1,3)
 
-For N=10, the normalization and coprime factorization leave a quartic whose bad
-branches can be killed by finite congruence checks.  For N=12, the split cubic
-puts the proof in full rational-2-torsion descent territory.  The quartic covers
-above are not all empty.  In the Q1 family, every allowed squareclass d in
-{+/-1,+/-3} is soluble, because each branch contains one of the known rational
-points listed above.
+    -3r^2 + s^2 = Z^2,
+    3t^2 + 3r^2 = 3 Z^2,
+    3t^2 + s^2 = 4 Z^2.
 
-Therefore a local obstruction proof cannot simply show that each quartic has no
-solutions.  The correct target is either:
+Contains zero-factor/root degeneracies.  For example u=-2 has t=0, and u=1
+has r=0 in this squareclass closure.
 
-1. prove each surviving quartic branch has only the primitive solutions
-   corresponding to the known points; or
-2. do a 2-descent on E itself, prove rank 0, compute the torsion subgroup
-   E(Q) = Z/4 x Z/2, and then read off the 7 affine points.
+### Case H: (d1,d2,d3) = (-3,-2,6)
 
-For Lean, option 2 is conceptually cleaner if enough elliptic-curve/MW machinery
-is available.  If not, option 1 is still possible, but the lemmas are quartic
-point-classification lemmas, not local nonexistence lemmas.
+    -3r^2 + 2s^2 = Z^2,
+    6t^2 + 3r^2 = 3 Z^2,
+    6t^2 + 2s^2 = 4 Z^2.
 
-## Suggested Lean skeleton
+No primitive solution modulo 3.  Modulo 3, the first equation gives
 
-1. Normalize denominators: u = X/Z^2, w = Y/Z^3, gcd(X,Z)=1.
-2. Split off zero factors: X = Z^2, X = 2Z^2, X = -2Z^2, yielding u = 1,2,-2.
-3. Prove the gcd lemmas:
+    -s^2 = Z^2,
 
-       gcd(F1,F2) = 1,
-       gcd(F1,Fm2) | 3,
-       gcd(F2,Fm2) | 4.
+so s and Z are both divisible by 3.  Then X = Z^2 - 3r^2 is also divisible by 3,
+contradicting gcd(X,Z)=1.
 
-4. Use either the full split squareclass system
+## 5. native_decide summary
 
-       F1 = d1 r^2, F2 = d2 s^2, Fm2 = d3 t^2,
+A useful finite check is not the sign-only four-case split, but the eight-case
+squareclass split above.  With the primitive local condition
 
-   or one quartic projection, especially
+    not (Z == 0 mod p and X == 0 mod p),
 
-       d y^2 = d^2 r^4 + 2 d r^2 Z^2 - 3 Z^4,
-       d in {+/-1, +/-3}.
+where
 
-5. Finish by showing the surviving branches give only u = 0 and u = 4, together
-   with the three zero-factor roots; or replace this with a rank-zero/torsion
-   computation from a 2-descent on E.
+    X = Z^2 + d1 r^2,
 
-Bottom line: the binary quartics are Q1, Q2, and Qm2 above.  They are useful
-for organizing the descent, but N=12 should not be treated as a proof that every
-quartic is locally impossible.  Because the cubic is fully split, the natural
-method is full 2-descent or explicit classification of the soluble quartic
-covers.
+native_decide can certify these local obstructions:
+
+| case | local obstruction |
+|---|---|
+| (1,2,2) | no primitive solution mod 8 |
+| (3,1,3) | no primitive solution mod 3, also mod 4 |
+| (-1,-1,1) | no primitive solution mod 4 |
+| (-3,-2,6) | no primitive solution mod 3, also mod 8 |
+
+The surviving cases are exactly the cases containing the known rational points
+or root degeneracies:
+
+| case | surviving known point/charts |
+|---|---|
+| (1,1,1) | root u=2 |
+| (3,2,6) | point u=4, w=+/-6 |
+| (-1,-2,2) | point u=0, w=+/-2 |
+| (-3,-1,3) | roots u=-2 and u=1 in the zero-factor closures |
+
+Thus small-prime native_decide is very useful for pruning the empty branches,
+but it is not by itself a complete enumeration proof.  A branch containing an
+actual rational point has local points modulo every modulus, so no branch-level
+local obstruction can kill it.
+
+## 6. Recommended proof shape for Lean
+
+1. Normalize denominators:
+
+       u = X/Z^2,
+       w = Y/Z^3,
+       gcd(X,Z)=1.
+
+2. Split off zero factors immediately:
+
+       X = Z^2    -> u = 1,
+       X = 2Z^2   -> u = 2,
+       X = -2Z^2  -> u = -2.
+
+3. For the nonzero-factor case, use the correct squareclass split with 2 and 3:
+
+       F1  = d1 r^2,   d1 in {+/-1,+/-3},
+       F2  = d2 s^2,   d2 in {+/-1,+/-2},
+       Fm2 = d1*d2*t^2.
+
+4. Use native_decide to kill the four locally impossible branches listed above.
+
+5. Finish the surviving branches by explicit classification, or by a 2-descent /
+   rank-zero / torsion computation on the elliptic curve itself.
+
+Bottom line: there are four sign assignments if one ignores 2 and 3, but that
+split is not valid for this curve.  The correct split has eight squareclass
+cases.  Small-prime native_decide kills four of them, while the other four are
+precisely the branches containing the known points or root degeneracies.  A
+complete Lean proof still needs classification of the surviving branches, or a
+2-descent/Mordell-Weil computation for E(Q).
